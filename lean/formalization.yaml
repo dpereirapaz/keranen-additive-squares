@@ -80,20 +80,12 @@ status:
   scope: >-
     Formalized: Theorem 1 (every_difference) and Corollary 2 (additive_square), exactly as stated in
     Challenge.lean. Not formalized: the characterisation of real weightings that avoid additive squares
-    (Corollary 3 in the companion write-up) and the Z^2-weighting remark. The finite certificate is
-    currently checked with native_decide; this snapshot is therefore NOT yet eligible for Palomar, whose
-    Comparator rejects those axioms. A kernel-checkable certificate is in preparation.
+    (Corollary 3 in the companion write-up) and the Z^2-weighting remark. The proof is
+    computer-assisted: a finite certificate (745 chunks of about 130,000 base records and 61,000 closure
+    targets) is checked by Lean's kernel with decide +kernel, adding no axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms:
-    - "KeranenAdditive.qtOK_t (native_decide)"
-    - "KeranenAdditive.qtSumOK_t (native_decide)"
-    - "KeranenAdditive.corrOK_t (native_decide)"
-    - "KeranenAdditive.classDataOK_t (native_decide)"
-    - "KeranenAdditive.nonemptyOK_t (native_decide)"
-    - "KeranenAdditive.baseOK_t (native_decide)"
-    - "KeranenAdditive.closureOK_t (native_decide)"
-    - "KeranenAdditive.middleOK_t (native_decide)"
+  axioms: []
 
 automation:
   methods:
@@ -102,9 +94,10 @@ automation:
       framework: "Claude (claude.ai) agent with a cloud Linux workspace"
       tool_setup: >-
         The agent wrote and ran the Python/C search and verification code, generated the certificate,
-        and wrote the Lean statements, checkers and proofs, compiling with Lean 4.37.0 (core only).
+        and wrote the Lean statements, kernel-checkable checkers and proofs, compiling with Lean 4.37.0
+        (core only).
       cost:
-        wall_time: "one day of agent sessions (December 2026)"
+        wall_time: "two days of agent sessions (December 2026)"
         spend_usd: "subscription-based"
         hardware: "cloud workspace, 2 CPU cores, 8 GB RAM"
       prompting_notes: >-

@@ -1,0 +1,34 @@
+module
+
+public import KeranenAdditive.Kernel.Facts.Clos0_0
+public import KeranenAdditive.Kernel.Facts.Clos0_1
+public import KeranenAdditive.Kernel.Facts.Clos0_2
+public import KeranenAdditive.Kernel.Facts.Clos0_3
+public import KeranenAdditive.Kernel.Facts.Clos1_0
+public import KeranenAdditive.Kernel.Facts.Clos1_1
+public import KeranenAdditive.Kernel.Facts.Clos1_2
+public import KeranenAdditive.Kernel.Facts.Clos1_3
+public import KeranenAdditive.Kernel.Facts.Clos2_0
+public import KeranenAdditive.Kernel.Facts.Clos2_1
+public import KeranenAdditive.Kernel.Facts.Clos2_2
+public import KeranenAdditive.Kernel.Facts.Clos2_3
+public import KeranenAdditive.Kernel.Facts.Base0
+public import KeranenAdditive.Kernel.Facts.Base1
+public import KeranenAdditive.Kernel.Facts.Base2
+public import KeranenAdditive.Kernel.Facts.Base3
+public import KeranenAdditive.Kernel.Facts.Base4
+public import KeranenAdditive.Kernel.Facts.Base5
+public import KeranenAdditive.Kernel.Facts.Base6
+public import KeranenAdditive.Kernel.Facts.Base7
+public import KeranenAdditive.Kernel.Facts.Base8
+public import KeranenAdditive.Kernel.Facts.Base9
+public import KeranenAdditive.Kernel.Facts.Base10
+public import KeranenAdditive.Kernel.Facts.Base11
+public import KeranenAdditive.Kernel.Facts.Base12
+public import KeranenAdditive.Kernel.Facts.Base13
+public import KeranenAdditive.Kernel.Facts.Base14
+public import KeranenAdditive.Kernel.Facts.Base15
+public import KeranenAdditive.Kernel.Facts.Base16
+public import KeranenAdditive.Kernel.Facts.Base17
+public import KeranenAdditive.Kernel.Facts.Base18
+public import KeranenAdditive.Kernel.Facts.Misc

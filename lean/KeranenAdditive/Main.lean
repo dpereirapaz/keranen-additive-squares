@@ -1,6 +1,7 @@
 module
 
-public import KeranenAdditive.Proof
+public import KeranenAdditive.Kernel.Induction
+public import KeranenAdditive.Statement
 
 @[expose] public section
 
@@ -16,7 +17,7 @@ theorem every_difference_proof (v : Fin 4 → Int) (hsum : v 0 + v 1 + v 2 + v 3
   have hs : (⟨v 0, v 1, v 2, v 3⟩ : V4).sum = 0 := by simp only [V4.sum]; omega
   have hz : (⟨v 0, v 1, v 2, v 3⟩ : V4) ≠ ⟨0, 0, 0, 0⟩ := by
     intro h; simp only [V4.mk.injEq] at h; omega
-  obtain ⟨i, m, hm, hd⟩ := every_differenceV _ hs hz
+  obtain ⟨i, m, hm, hd⟩ := Kern.every_differenceK _ hs hz
   refine ⟨i, m, hm, ?_⟩
   rw [dV_eq] at hd
   simp only [V4.mk.injEq] at hd
