@@ -1,9 +1,17 @@
 name = "KeranenAdditive"
-defaultTargets = ["KeranenAdditive"]
+defaultTargets = ["KeranenAdditive", "Challenge", "Solution"]
 
 [[lean_lib]]
 name = "KeranenAdditive"
 precompileModules = true
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
 
 [[lean_exe]]
 name = "runcheck"

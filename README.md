@@ -34,7 +34,7 @@ Requirements: gcc, Python 3, numpy. Run `./run_all.sh` (about 7 minutes on 2 cor
 
 ## Status
 
-Computer-assisted and not yet peer reviewed. Theorem 1 and Corollary 2 are proved in Lean 4 in `lean/` with no `sorry`. The finite checks run as compiled code (`native_decide`), so the Lean compiler is trusted in addition to the kernel; see `lean/README.md`. See also `AI_USE.md`.
+Computer-assisted and not yet peer reviewed. Theorem 1 and Corollary 2 are proved in Lean 4 in `lean/` with no `sorry`. The finite checks run as compiled code (`native_decide`), so the Lean compiler is trusted in addition to the kernel; see `lean/README.md`. The Lean project follows the layout of the Palomar registry; it becomes eligible once the finite checks run in Lean's kernel (work in progress). See also `AI_USE.md`.
 
 ## License
 

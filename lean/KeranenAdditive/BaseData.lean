@@ -1,3 +1,8 @@
+module
+
+
+@[expose] public section
+
 -- Generated (do not edit): witness triples (i, j - i, k - j) for the base case, in the order of `baseReq`.
 namespace KeranenAdditive
 

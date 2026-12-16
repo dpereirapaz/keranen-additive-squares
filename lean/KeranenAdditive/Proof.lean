@@ -1,6 +1,11 @@
-import KeranenAdditive.Facts
-import KeranenAdditive.Contraction
-import KeranenAdditive.Statement
+module
+
+public import KeranenAdditive.Facts
+public import KeranenAdditive.Contraction
+public import KeranenAdditive.Statement
+
+@[expose] public section
+
 /-
   Soundness: the finite checks (Facts) imply Theorem 1.
 -/

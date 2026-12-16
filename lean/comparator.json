@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["KeranenAdditive.every_difference", "KeranenAdditive.additive_square"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

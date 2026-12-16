@@ -1,7 +1,12 @@
-import KeranenAdditive.Basic
-import KeranenAdditive.Data
-import KeranenAdditive.BaseData
-import Std.Data.HashMap
+module
+
+public import KeranenAdditive.Basic
+public import KeranenAdditive.Data
+public import KeranenAdditive.BaseData
+public import Std.Data.HashMap
+
+@[expose] public section
+
 /-
   Executable checkers for the finite part of Theorem 1. Each returns Bool; the proof uses them via
   `native_decide` (compiled evaluation). Every condition the proof needs is recomputed from scratch

@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Every integer weighting of Keränen's word contains an additive square"
+  description: >-
+    Keränen's infinite abelian-square-free word K over four letters is the fixed point of an 85-uniform
+    morphism. We prove that every nonzero integer vector with coordinate sum 0 is the difference of the
+    letter-count vectors of two adjacent blocks of K of the same length (Theorem 1). As a consequence,
+    for every assignment of integers to the four letters, K contains an additive square: two adjacent
+    blocks of the same length with the same sum (Corollary 2). So Keränen's word cannot answer the open
+    question of whether an additive-square-free infinite word exists over four integers. The proof is an
+    induction on the norm of the vector through a lifting lemma for the morphism, supported by a finite
+    certificate over the residue classes of Z^4 modulo the substitution matrix.
+  authors:
+    - "David Pereira Paz"
+  license: "MIT"
+  responsible_maintainers:
+    - "David Pereira Paz"
+
+classification:
+  arxiv: ["math.CO", "cs.FL"]
+  msc2020: ["68R15", "11B75"]
+
+sources:
+  - title: "Every integer weighting of Keränen's word contains an additive square (result first presented by this formalization and its companion repository)"
+    type: original-proof
+    location: "https://github.com/dpereirapaz/keranen-additive-squares"
+    relationship: other
+    note: "Theorem 1 and Corollary 2 are stated and proved in the repository README and Python/C verification scripts; this Lean development is the formal proof."
+  - title: "Abelian squares are avoidable on 4 letters"
+    authors:
+      - "Veikko Keränen"
+    type: article
+    location: "ICALP 1992, Lecture Notes in Computer Science 623"
+    relationship: background
+    note: "Source of the 85-letter word g85 and of the morphism whose fixed point is K."
+    author_endorsement: not-contacted
+  - title: "An additive-square-free word on five integers"
+    authors:
+      - "Daniel Gabrić"
+      - "Jeffrey Shallit"
+    id: "arXiv:2611.24441"
+    type: paper
+    location: "https://arxiv.org/abs/2611.24441"
+    relationship: background
+    note: "Answers the Pirillo-Varricchio question with five integers; four remains open."
+    author_endorsement: not-contacted
+  - title: "Avoiding two consecutive blocks of same size and same sum over Z^2"
+    authors:
+      - "Michaël Rao"
+      - "Matthieu Rosenfeld"
+    id: "arXiv:1511.05875"
+    type: paper
+    location: "https://arxiv.org/abs/1511.05875"
+    relationship: background
+    author_endorsement: not-contacted
+  - title: "Sequences on sets of four numbers"
+    authors:
+      - "Allen R. Freedman"
+      - "Tom C. Brown"
+    type: article
+    location: "Integers 16 (2016), #A33"
+    relationship: background
+    note: "Uses Keränen's word with weights 1, N, N^2, N^3."
+    author_endorsement: not-contacted
+  - title: "On uniformly repetitive semigroups"
+    authors:
+      - "Giuseppe Pirillo"
+      - "Stefano Varricchio"
+    type: article
+    location: "Semigroup Forum 49 (1994)"
+    relationship: background
+    note: "Asks whether additive squares can be avoided over a finite set of integers."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: Theorem 1 (every_difference) and Corollary 2 (additive_square), exactly as stated in
+    Challenge.lean. Not formalized: the characterisation of real weightings that avoid additive squares
+    (Corollary 3 in the companion write-up) and the Z^2-weighting remark. The finite certificate is
+    currently checked with native_decide; this snapshot is therefore NOT yet eligible for Palomar, whose
+    Comparator rejects those axioms. A kernel-checkable certificate is in preparation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "KeranenAdditive.qtOK_t (native_decide)"
+    - "KeranenAdditive.qtSumOK_t (native_decide)"
+    - "KeranenAdditive.corrOK_t (native_decide)"
+    - "KeranenAdditive.classDataOK_t (native_decide)"
+    - "KeranenAdditive.nonemptyOK_t (native_decide)"
+    - "KeranenAdditive.baseOK_t (native_decide)"
+    - "KeranenAdditive.closureOK_t (native_decide)"
+    - "KeranenAdditive.middleOK_t (native_decide)"
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) agent with a cloud Linux workspace"
+      tool_setup: >-
+        The agent wrote and ran the Python/C search and verification code, generated the certificate,
+        and wrote the Lean statements, checkers and proofs, compiling with Lean 4.37.0 (core only).
+      cost:
+        wall_time: "one day of agent sessions (December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace, 2 CPU cores, 8 GB RAM"
+      prompting_notes: >-
+        The human set the goal (a result relevant to an open problem, verified as strongly as possible),
+        chose between options the agent proposed, and repeatedly asked the agent to critique its own
+        results as an expert reviewer before continuing.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics, code, certificate and Lean proof were produced by the AI agent under the direction of
+    David Pereira Paz, who takes responsibility for the submission. No human has yet refereed the proof.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements in Challenge.lean were checked by hand against the informal statements. The finite
+    certificate was checked by two independently written programs with negative controls, and a corrupted
+    witness makes the Lean build fail. Specialists in combinatorics on words have been contacted but have
+    not yet reviewed the work.
+
+alignment:
+  namespace: "KeranenAdditive"
+  statements:
+    - source: "Theorem 1"
+      lean: "KeranenAdditive.every_difference"
+      module: "Challenge"
+      status: "proved"
+      note: "Realised v unfolds to: exists i and m >= 1 with P(K[i,i+m)) - P(K[i+m,i+2m)) = v."
+    - source: "Corollary 2"
+      lean: "KeranenAdditive.additive_square"
+      module: "Challenge"
+      status: "proved"
+      note: "wsum w i m is the sum of the weights of K[i, i+m)."
+
+acknowledgements: "Lean 4 core library; Keränen's word g85 as published by Keränen (1992)."

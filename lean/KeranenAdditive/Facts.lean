@@ -1,4 +1,10 @@
-import KeranenAdditive.Check
+module
+
+public import KeranenAdditive.Check
+public meta import KeranenAdditive.Check
+
+@[expose] public section
+
 /-
   The finite checks, evaluated as compiled code (`native_decide`; trusts the Lean compiler,
   recorded as the axiom `Lean.ofReduceBool`).

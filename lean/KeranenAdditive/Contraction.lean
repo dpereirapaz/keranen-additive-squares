@@ -1,4 +1,9 @@
-import KeranenAdditive.Basic
+module
+
+public import KeranenAdditive.Basic
+
+@[expose] public section
+
 /-
   The contraction bound used in the induction, in integer arithmetic only:
   ‖M d‖² ≥ 49 ‖d‖² for every integer vector d, via an explicit sum-of-squares identity.

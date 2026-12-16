@@ -1,3 +1,8 @@
+module
+
+
+@[expose] public section
+
 -- Generated certificate data (do not edit). Classes are indexed by f(v) mod D.
 namespace KeranenAdditive
 

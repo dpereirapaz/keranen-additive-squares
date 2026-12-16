@@ -1,4 +1,9 @@
-import KeranenAdditive.Proof
+module
+
+public import KeranenAdditive.Proof
+
+@[expose] public section
+
 /-
   Theorem 1 and Corollary 2.
 -/
@@ -6,7 +11,7 @@ namespace KeranenAdditive
 
 /-- **Theorem 1.** Every nonzero integer vector with coordinate sum 0 is the difference of the letter
   counts of two adjacent equal-length blocks of Keränen's word. -/
-theorem every_difference (v : Fin 4 → Int) (hsum : v 0 + v 1 + v 2 + v 3 = 0)
+theorem every_difference_proof (v : Fin 4 → Int) (hsum : v 0 + v 1 + v 2 + v 3 = 0)
     (hne : v 0 ≠ 0 ∨ v 1 ≠ 0 ∨ v 2 ≠ 0 ∨ v 3 ≠ 0) : Realised v := by
   have hs : (⟨v 0, v 1, v 2, v 3⟩ : V4).sum = 0 := by simp only [V4.sum]; omega
   have hz : (⟨v 0, v 1, v 2, v 3⟩ : V4) ≠ ⟨0, 0, 0, 0⟩ := by
@@ -25,7 +30,7 @@ theorem every_difference (v : Fin 4 → Int) (hsum : v 0 + v 1 + v 2 + v 3 = 0)
 
 /-- **Corollary 2.** For every assignment of integers to the four letters, Keränen's word contains an
   additive square: two adjacent blocks of equal length with equal weight sums. -/
-theorem additive_square (w : Fin 4 → Int) :
+theorem additive_square_proof (w : Fin 4 → Int) :
     ∃ i m : Nat, 0 < m ∧ wsum w i m = wsum w (i + m) m := by
   -- a nonzero zero-sum vector orthogonal to w
   let v : Fin 4 → Int :=
@@ -41,7 +46,7 @@ theorem additive_square (w : Fin 4 → Int) :
     by_cases h : w 0 = w 1
     · simp [v, h]; omega
     · simp [v, h]; grind
-  obtain ⟨i, m, hm, hv⟩ := every_difference v hsum hne
+  obtain ⟨i, m, hm, hv⟩ := every_difference_proof v hsum hne
   refine ⟨i, m, hm, ?_⟩
   rw [wsum_eq, wsum_eq]
   have e : i + m + m = i + 2 * m := by omega

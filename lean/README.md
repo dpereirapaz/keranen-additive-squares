@@ -4,8 +4,8 @@ Theorem 1 and Corollary 2 are proved in Lean 4 with no `sorry`. The finite part 
 compiled code (`native_decide`). That means trusting the Lean compiler in addition to the kernel. See *Trust
 base* below.
 
-Toolchain: Lean 4.37.0, core library only (no Mathlib). Build with `lake build` (about 5 minutes and 1.5 GB
-of RAM on two cores). Then run `lake env lean Axioms.lean`.
+Toolchain: Lean 4.37.0, core library only (no Mathlib), using Lean's module system. Build with `lake build`
+(about 5 minutes and 1.5 GB of RAM on two cores). Then run `lake env lean Axioms.lean`.
 
 ## What is proved
 
@@ -36,15 +36,20 @@ proof: at the kernel speed we measured, it needs a machine with 32–64 GB of RA
 
 | File | Content |
 | --- | --- |
-| `Basic.lean` | g₈₅, the fixed point K, prefix counts, the substitution matrix M, the lifting lemma |
+| `Challenge.lean` | The statements a reader audits: definitions (core Lean only) and the two theorems, with `sorry` |
+| `Solution.lean` | The same two theorems, proved from the development |
+| `comparator.json`, `formalization.yaml` | Palomar submission files |
+| `scripts/` | Palomar's local checks: `check-lean-sources.py`, `validate-formalization.rb`, `verify-comparator.sh` |
+| `Defs.lean` | The statement's definitions, kept identical to those in `Challenge.lean` |
+| `Basic.lean` | Facts about K, prefix counts, the substitution matrix M, the lifting lemma |
 | `Contraction.lean` | ‖Md‖² ≥ 49‖d‖² (sum-of-squares identity) |
-| `Statement.lean` | Definitions in the statements (`Realised`, `wsum`) |
+| `Statement.lean` | `wsum` as a weighted count |
 | `Data.lean` | Certificate F: a 64-bit context mask for each of the 1,533 residue classes of Z⁴/MZ⁴ with coordinate sum in {−1, 0, 1} |
 | `BaseData.lean` | 384,816 position triples in K, one for each pair (v, context) with ‖v‖² < 100 |
 | `Check.lean` | The finite checkers, written as plain Boolean functions |
 | `Facts.lean` | The eight `native_decide` evaluations |
 | `Proof.lean` | Soundness: the checks imply Theorem 1 (strong induction on ‖v‖²) |
-| `Main.lean` | Theorem 1 and Corollary 2 |
+| `Main.lean` | Theorem 1 and Corollary 2 (development names `…_proof`) |
 | `RunCheck.lean` | Executable that runs the same checkers outside the proof (`lake build runcheck`) |
 
 ## How the proof works
@@ -74,3 +79,46 @@ induction on ‖v‖², that `RealV v κ` holds for every nonzero v with coordin
 
 The threshold of 100 is set by the data: at 80, `middleOK` fails on 12 vectors of norm² 82–87, which have
 only the degenerate option d = 0. They are covered by the base instead.
+
+## Palomar status
+
+The project follows Palomar's layout and passes its local checks:
+
+- `scripts/check-lean-sources.py`: every source file uses the module system and is within the size limits;
+- `scripts/validate-formalization.rb`: the metadata is complete;
+- `scripts/verify-comparator.sh` (needs `bwrap`): Comparator confirms that `Solution` proves exactly the
+  statements in `Challenge`. It then rejects the snapshot, as expected, because of the eight
+  `native_decide` axioms. Palomar permits only `propext`, `Quot.sound` and `Classical.choice`.
+
+So the snapshot is not yet eligible. Palomar replays every proof in Lean's kernel and in a second,
+independent kernel, so the finite checks must run there.
+
+## Kernel cost and the plan to reach it
+
+Measured on Lean 4.37.0, two cores:
+
+- the kernel runs about 35,000 simple loop steps per second;
+- one lifting-option check written with `Nat` arithmetic takes about 1.3 ms. With `Int` arithmetic it is
+  several times slower and hits the kernel's recursion limit.
+
+The current certificate is far too large for the kernel. The closure needs about 48 million facts. The
+middle range searches over about 1.5 million vectors × 61 contexts. The base has 384,816 explicit
+witnesses. In the kernel that would take days.
+
+A redesigned certificate, already computed in Python, needs about 736,000 option checks:
+
+- **No middle range.** For n ≥ 100 the norm decreases automatically (‖e‖² ≤ 2318). The only obstacle is
+  the degenerate case d = 0, which happens only when v = e. Each (class, context) target now gets a few
+  options that cover all 511 class shifts twice, with distinct corrections e. Then one of the two always
+  has e ≠ v.
+- **Closure:** 93,072 targets, 343,665 options in total (3.7 per target). The 511-shift coverage is checked
+  with bit masks.
+- **Exceptions:** 14,485 targets cannot be double-covered. They need 8,045 entries with an alternative
+  option for the vector v = e.
+- **Base (‖v‖² < 100):** 378,160 pairs follow from one lifting step to a smaller vector. Only 6,656 need
+  explicit positions in K.
+
+At the measured speed this is about 15–20 minutes per kernel. The symmetry of K under the letter
+rotation c ↦ c + 1 could cut that by about four. The soundness proof needs reworking for the new checkers
+(Nat-encoded vectors, bit-mask coverage, the exception case). The statements in `Challenge.lean` do not
+change.

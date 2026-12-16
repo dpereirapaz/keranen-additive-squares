@@ -1,4 +1,8 @@
-import KeranenAdditive.Check
+module
+
+public import KeranenAdditive.Check
+
+public section
 open KeranenAdditive
 def step (name : String) (f : Unit → Bool) : IO Unit := do
   let t ← IO.monoMsNow

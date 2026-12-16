@@ -1,4 +1,6 @@
-import KeranenAdditive
-open KeranenAdditive
-#print axioms every_difference
-#print axioms additive_square
+module
+
+import Solution
+
+#print axioms KeranenAdditive.every_difference
+#print axioms KeranenAdditive.additive_square

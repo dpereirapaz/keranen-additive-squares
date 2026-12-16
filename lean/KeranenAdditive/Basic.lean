@@ -1,28 +1,16 @@
+module
+
+public import KeranenAdditive.Defs
+
+@[expose] public section
+
 /-
   Keränen's 85-uniform abelian-square-free word and its prefix letter counts.
   No Mathlib: core Lean only.
 -/
 namespace KeranenAdditive
 
-/-- Keränen's 85-letter word g₈₅(a), with the letters a, b, c, d written 0, 1, 2, 3. -/
-def p : List Nat :=
-  [0, 1, 2, 0, 2, 3, 2, 1, 2, 3, 2, 0, 3, 2, 3, 1, 3, 0, 1, 0, 2, 0, 1, 0, 3, 1, 0, 1, 2, 1, 3, 1,
-   2, 1, 0, 2, 1, 2, 3, 2, 0, 2, 1, 0, 1, 3, 0, 1, 0, 2, 0, 3, 2, 1, 2, 3, 2, 0, 2, 3, 1, 2, 1, 0,
-   2, 1, 2, 3, 2, 0, 2, 3, 2, 1, 3, 2, 3, 0, 3, 1, 3, 2, 1, 2, 0]
-
 theorem p_length : p.length = 85 := by decide
-
-/-- The r-th letter of p (0 outside the word, never used there). -/
-def pAt (r : Nat) : Nat := p.getD r 0
-
-/-- φ(c) = ρ_c(p): the r-th letter of the image of letter c. -/
-def phi (c r : Nat) : Nat := (pAt r + c) % 4
-
-/-- The fixed point K = φ(K) starting with 0: K[85x + r] = φ(K[x])[r]. -/
-def K : Nat → Nat
-  | 0 => 0
-  | n + 1 => phi (K ((n + 1) / 85)) ((n + 1) % 85)
-decreasing_by omega
 
 theorem K_lt (n : Nat) : K n < 4 := by
   cases n with
@@ -41,11 +29,6 @@ theorem K_fix (x r : Nat) (hr : r < 85) : K (85 * x + r) = phi (K x) r := by
     have h1 : (n + 1) / 85 = x := by omega
     have h2 : (n + 1) % 85 = r := by omega
     rw [h1, h2]
-
-/-- Number of letters c among the first n letters of K. -/
-def cnt (c : Nat) : Nat → Nat
-  | 0 => 0
-  | n + 1 => cnt c n + (if K n = c then 1 else 0)
 
 /-- Q c d r: number of letters c among the first r letters of φ(d). -/
 def Q (c d : Nat) : Nat → Nat
@@ -95,9 +78,6 @@ theorem cnt_lift (c x r : Nat) (hr : r ≤ 85) :
     cnt c (85 * x + r) =
       M c 0 * cnt 0 x + M c 1 * cnt 1 x + M c 2 * cnt 2 x + M c 3 * cnt 3 x + Q c (K x) r := by
   rw [cnt_block c x r hr, cnt_mul]
-
-/-- Generalised difference Δ_c(i, j, k) = 2 C_c(j) − C_c(i) − C_c(k). -/
-def delta (c i j k : Nat) : Int := 2 * (cnt c j : Int) - cnt c i - cnt c k
 
 /-- **Lemma 4 (lifting).** For shifts s₁, s₂, s₃ ≤ 84, the difference of the lifted triple is
   M · Δ plus the correction 2 Q(K j, s₂) − Q(K i, s₁) − Q(K k, s₃); the lifted cut letters are
