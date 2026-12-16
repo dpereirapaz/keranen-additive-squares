@@ -16,3 +16,7 @@ roots = ["Solution"]
 [[lean_exe]]
 name = "runcheck"
 root = "RunCheck"
+
+[[lean_exe]]
+name = "kernelrun"
+root = "KernelRun"
