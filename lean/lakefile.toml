@@ -1,0 +1,5 @@
+name = "KeranenAdditive"
+defaultTargets = ["KeranenAdditive"]
+
+[[lean_lib]]
+name = "KeranenAdditive"

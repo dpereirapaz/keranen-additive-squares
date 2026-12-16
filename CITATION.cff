@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Every integer weighting of Keränen's word contains an additive square: code and certificates"
+authors:
+  - family-names: "Pereira Paz"
+    given-names: "David"
+version: 1.0.0
+date-released: 2026-12-16
+license: MIT
+keywords:
+  - combinatorics on words
+  - additive squares
+  - abelian squares
+  - Keränen word
+  - computer-assisted proof
