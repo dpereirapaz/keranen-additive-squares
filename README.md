@@ -34,7 +34,7 @@ Requirements: gcc, Python 3, numpy. Run `./run_all.sh` (about 7 minutes on 2 cor
 
 ## Status
 
-Computer-assisted and not yet peer reviewed. A Lean 4 formalisation is in progress in `lean/`: the lifting lemma, the contraction bound and the derivation of Corollary 2 from Theorem 1 are proven; the finite part of Theorem 1 is open. See `AI_USE.md`.
+Computer-assisted and not yet peer reviewed. Theorem 1 and Corollary 2 are proved in Lean 4 in `lean/` with no `sorry`. The finite checks run as compiled code (`native_decide`), so the Lean compiler is trusted in addition to the kernel; see `lean/README.md`. See also `AI_USE.md`.
 
 ## License
 

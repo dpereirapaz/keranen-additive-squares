@@ -3,3 +3,8 @@ defaultTargets = ["KeranenAdditive"]
 
 [[lean_lib]]
 name = "KeranenAdditive"
+precompileModules = true
+
+[[lean_exe]]
+name = "runcheck"
+root = "RunCheck"
