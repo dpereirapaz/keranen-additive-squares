@@ -119,8 +119,9 @@ review:
   notes: >-
     The statements in Challenge.lean were checked by hand against the informal statements. The finite
     certificate was checked by two independently written programs with negative controls, and a corrupted
-    witness makes the Lean build fail. Specialists in combinatorics on words have been contacted but have
-    not yet reviewed the work.
+    witness makes the Lean build fail. A specialist in combinatorics on words has told us (December 2026)
+    that the result was already known, though unpublished. This formalisation will not be submitted to
+    the registry.
 
 alignment:
   namespace: "KeranenAdditive"

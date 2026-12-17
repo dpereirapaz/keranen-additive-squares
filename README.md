@@ -1,5 +1,7 @@
 # Every integer weighting of Keränen's word contains an additive square
 
+> **Status, 17 December 2026: this result is not new.** A specialist in the field has told us (private communication) that it was already known, though not published because it was considered a weak result. We make no claim of novelty or significance. The repository is kept as a worked example of a fully machine-checked formalisation and as the record of a case study on AI-assisted work by non-experts. Please do not cite it as a new result, and please do not contact researchers in the field about it.
+
 Code and certificates for a computer-assisted proof of the following statements.
 
 **Theorem 1.** Let K be the fixed point of Keränen's 85-uniform abelian-square-free substitution g₈₅ (letters written 0, 1, 2, 3). Every nonzero vector v ∈ Z⁴ with coordinate sum 0 is the difference P(x) − P(y) of the Parikh vectors of two adjacent factors x, y of K with |x| = |y|.
@@ -34,7 +36,7 @@ Requirements: gcc, Python 3, numpy. Run `./run_all.sh` (about 7 minutes on 2 cor
 
 ## Status
 
-Computer-assisted and not yet peer reviewed. Theorem 1 and Corollary 2 are proved in Lean 4 in `lean/` with no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`): every finite check runs in Lean's kernel. The Lean project follows the layout of the Palomar registry; see `lean/README.md`. See also `AI_USE.md`.
+Already known to specialists (see the note at the top); not peer reviewed and not intended for publication as a mathematical result. Theorem 1 and Corollary 2 are proved in Lean 4 in `lean/` with no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`): every finite check runs in Lean's kernel. The Lean project follows the layout of the Palomar registry; see `lean/README.md`. See also `AI_USE.md`.
 
 ## License
 

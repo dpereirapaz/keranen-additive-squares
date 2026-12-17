@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code or data, please cite it as below."
+message: "The mathematical result is not new (already known to specialists, unpublished). If you use this code or data as a formalisation example, please cite it as below."
 title: "Every integer weighting of Keränen's word contains an additive square: code and certificates"
 authors:
   - family-names: "Pereira Paz"
