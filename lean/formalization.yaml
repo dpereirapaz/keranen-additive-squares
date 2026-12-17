@@ -8,7 +8,7 @@ project:
     morphism. We prove that every nonzero integer vector with coordinate sum 0 is the difference of the
     letter-count vectors of two adjacent blocks of K of the same length (Theorem 1). As a consequence,
     for every assignment of integers to the four letters, K contains an additive square: two adjacent
-    blocks of the same length with the same sum (Corollary 2). So Keränen's word cannot answer the open
+    blocks of the same length with the same sum (Corollary 2). So Keränen's word cannot answer the
     question of whether an additive-square-free infinite word exists over four integers. The proof is an
     induction on the norm of the vector through a lifting lemma for the morphism, supported by a finite
     certificate over the residue classes of Z^4 modulo the substitution matrix.
@@ -44,7 +44,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/2611.24441"
     relationship: background
-    note: "Answers the Pirillo-Varricchio question with five integers; four remains open."
+    note: "Answers the Pirillo-Varricchio question with five integers; the 12 Dec 2026 version announces a four-letter construction, details forthcoming."
     author_endorsement: not-contacted
   - title: "Avoiding two consecutive blocks of same size and same sum over Z^2"
     authors:

@@ -10,7 +10,7 @@ Code and certificates for a computer-assisted proof of the following statements.
 
 **Corollary 3.** For real weights w, w(K) avoids additive squares if and only if no nonzero zero-sum integer vector is orthogonal to w.
 
-Context: Gabrić and Shallit (arXiv:2611.24441, Nov 2026) constructed an infinite additive-square-free word over five integers; whether four integers suffice is open. Corollary 2 shows that no letter-to-letter weighting of Keränen's word gives four.
+Context: Gabrić and Shallit (arXiv:2611.24441, Nov 2026) constructed an infinite additive-square-free word over five integers. In the version of 12 December 2026 they announce that they have found a four-letter construction, with details forthcoming; if confirmed, the four-integer question is settled and the result here is only a remark about one particular word. Corollary 2 shows that no letter-to-letter weighting of Keränen's word gives four.
 
 ## Proof outline
 
